@@ -19,8 +19,8 @@ import numpy as np
 from scipy.spatial.distance import pdist, squareform
 from typing import List, Union, Optional, Tuple, Dict, Any
 import time
-from modules.punto import Punto, PuntoImagen
-from utils.funciones_estandar_V2 import cronometro
+from .punto import Punto, PuntoImagen
+from .funciones_estandar import cronometro
 
 
 class MatrizDistancias:

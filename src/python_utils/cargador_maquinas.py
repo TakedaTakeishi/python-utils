@@ -6,7 +6,7 @@ import json
 from typing import List, Dict, Any
 #from utils.funciones_estandar_V2 import try_except, input_validado, eleccion
 from pathlib import Path
-from modules.maquina_turing import MaquinaEstados, MaquinaTuring, Estado, construir_maquina
+from .maquina_turing import MaquinaEstados, MaquinaTuring, Estado, construir_maquina
 
 class ModuloCargadorMaquinas:
     """ Recupera autómatas desde archivos JSON en una carpeta específica. """

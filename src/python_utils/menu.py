@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from typing import List, Optional, Tuple
-from funciones_estandar import input_validado, try_except, eleccion
+from .funciones_estandar import input_validado, try_except, eleccion
 
 class Opcion(ABC):
     """Controla las opciones que puede ejecutar un menú."""

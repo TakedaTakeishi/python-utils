@@ -1,7 +1,7 @@
 from typing import Any, Dict, List, Optional
 import pandas as pd
 from pandas import DataFrame
-from utils.funciones_estandar_V2_3 import describe_el_error, seleccionar_csv, seleccionar_carpeta, validar_ruta_sistema
+from .funciones_estandar import describe_el_error, seleccionar_csv, seleccionar_carpeta, validar_ruta_sistema
 from pathlib import Path
 import matplotlib.pyplot as plt
 import seaborn as sns

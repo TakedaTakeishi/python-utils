@@ -23,9 +23,9 @@ from datetime import datetime
 from pathlib import Path
 import cv2 as cv
 
-from modules.imagen import Imagen
-from modules.punto import PuntoImagen
-from modules.algoritmo_kmeans import ResultadosKMeans
+from .imagen import Imagen
+from .punto import PuntoImagen
+from .algoritmo_kmeans import ResultadosKMeans
 
 
 class VisualizadorKMeansMatplotlib:

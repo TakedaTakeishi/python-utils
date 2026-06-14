@@ -20,10 +20,10 @@ COLORIZACIÓN:
 """
 
 from typing import List, Dict, Tuple, Set, Optional
-from modules.imagen import Imagen
-from modules.punto import Punto, PuntoImagen
-from modules.matriz_distancia import MatrizDistancias
-from modules.color import generar_color_para_scatter
+from .imagen import Imagen
+from .punto import Punto, PuntoImagen
+from .matriz_distancia import MatrizDistancias
+from .color import generar_color_para_scatter
 import numpy as np
 import random
 import cv2 as cv

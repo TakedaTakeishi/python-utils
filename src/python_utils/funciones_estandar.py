@@ -51,7 +51,6 @@ import re
 from typing import Optional, Dict, Any
 import datetime
 import logging
-from pathvalidate import is_valid_filepath, ValidationError
 
 
 def cronometro(func):
@@ -1051,7 +1050,11 @@ def validar_ruta_sistema(ruta: str) -> bool:
         True si la ruta es válida, False en caso contrario.
     """
     try:
+        from pathvalidate import is_valid_filepath, ValidationError
         return is_valid_filepath(ruta, platform='auto')
+    except ImportError:
+        logging.warning("pathvalidate no instalado. Instalar con: pip install pathvalidate")
+        return Path(ruta).suffix != ''
     except ValidationError as e:
         logging.debug(f"Ruta inválida en Windows: {e}")
         return False

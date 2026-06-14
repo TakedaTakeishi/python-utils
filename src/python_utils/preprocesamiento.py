@@ -5,7 +5,7 @@ from spacy.lang.en.stop_words import STOP_WORDS as STOP_WORDS_EN # Ejemplo para 
 import string
 from unidecode import unidecode
 from typing import List, Set, Union, Optional, Callable
-from source.datos import Data
+from .almacen_datos import Data
 from pandas import DataFrame
 
 class ProcesadorTextos:

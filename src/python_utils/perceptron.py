@@ -1,7 +1,7 @@
 import numpy as np
 from numpy.typing import NDArray
 from typing import Callable, List, Dict, Any
-from utilidades import try_except, input_validado, eleccion
+from .utilidades import try_except, input_validado, eleccion
 class Clase:
     """
     Clase para representar un conjunto de datos y su correspondiente etiqueta.

@@ -18,16 +18,16 @@ DECISIONES DE DISEÑO:
 import platform
 from typing import List, Optional, Union, Tuple
 import numpy as np
-from utils.funciones_estandar_V2 import cargar_enlace_imagen, seleccionar_carpeta
+from .funciones_estandar import cargar_enlace_imagen, seleccionar_carpeta
 import cv2 as cv
 import tkinter as tk
 from pathlib import Path
-from modules.punto import Punto, PuntoImagen
+from .punto import Punto, PuntoImagen
 import os
 import threading
 import time	 
 from numpy.typing import NDArray
-from modules.color import generar_color_para_scatter
+from .color import generar_color_para_scatter
 
 def configurar_opencv_multiplataforma():
     """

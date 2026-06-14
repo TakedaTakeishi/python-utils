@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from typing import List
 import time
 from colorama import init, Cursor
-from utils.funciones_estandar_V2_1 import try_except
+from .funciones_estandar import try_except
 
 @dataclass
 class Estado:

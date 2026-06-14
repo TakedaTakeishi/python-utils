@@ -1,71 +1,110 @@
 # python-utils
 
-Módulos reutilizables de Python, unificados en su versión definitiva.
-Diseñados para ser agnósticos y autocontenidos, como una librería más.
+Colección de módulos Python reutilizables, unificados en su versión definitiva. Diseñados para ser agnósticos y autocontenidos, como una librería más.
 
-## Archivos
+## Instalación rápida
+
+```bash
+# Instalación básica
+pip install git+https://github.com/TakedaTakeishi/python-utils.git
+
+# Con soporte de imágenes (OpenCV, numpy, matplotlib)
+pip install "python-utils[imagenes] @ git+https://github.com/TakedaTakeishi/python-utils.git"
+
+# Con todas las dependencias
+pip install "python-utils[all] @ git+https://github.com/TakedaTakeishi/python-utils.git"
+
+# Modo desarrollo (cambios instantáneos)
+git clone https://github.com/TakedaTakeishi/python-utils.git
+cd python-utils
+pip install -e .
+```
+
+Para una guía completa de instalación, ver [GUIA_INSTALACION.md](GUIA_INSTALACION.md).
+
+## Uso rápido
+
+```python
+from python_utils import input_validado, eleccion, Menu, Opcion
+
+# Validar entrada
+edad = input_validado("Ingresa tu edad", tipo="entero")
+
+# Pregunta sí/no
+continuar = eleccion("¿Deseas continuar?")
+
+# Crear menú
+class MiOpcion(Opcion):
+    def ejecutar(self):
+        print("¡Hola mundo!")
+
+menu = Menu([MiOpcion("Saludar")], titulo="Mi Menú")
+menu.iniciar()
+```
+
+## Módulos disponibles
 
 ### Utilidades generales
 
-| Archivo | Descripción |
-|---------|-------------|
-| `funciones_estandar.py` | **Módulo principal.** `input_validado`, `describe_el_error` (árbol ANSI), `cronometro`, `try_except`, `eleccion`, selectores de archivo/carpeta/imagen/documento/csv con tkinter, `validar_ruta_sistema`, `obtener_info_sistema`, configuración automática de DPI |
-| `utilidades.py` | Versión ligera: `cronometro`, `try_except`, `escribe_el_error`, `input_validado`, `cargar_enlace_imagen`, `eleccion` |
-| `menu.py` | Sistema de menús OOP con `Opcion`, `Menu` y `OpcionSubmenu`. Depende de `funciones_estandar` |
+| Módulo | Descripción |
+|--------|-------------|
+| `funciones_estandar` | **Módulo principal.** `input_validado`, `describe_el_error` (árbol ANSI), `cronometro`, `try_except`, `eleccion`, selectores de archivo/carpeta/imagen/documento/csv con tkinter, `validar_ruta_sistema`, `obtener_info_sistema`, configuración automática de DPI |
+| `utilidades` | Versión ligera: `cronometro`, `try_except`, `escribe_el_error`, `input_validado`, `cargar_enlace_imagen`, `eleccion` |
+| `menu` | Sistema de menús OOP con `Opcion`, `Menu` y `OpcionSubmenu`. Depende de `funciones_estandar` |
 
 ### Procesamiento de imágenes
 
-| Archivo | Descripción |
-|---------|-------------|
-| `funciones_PDI.py` | Procesamiento de imágenes con OpenCV: `input_validado`, `menu`, `es_gris`, `histograma`, `imprimir_matriz` |
-| `imagen.py` | Clase `Imagen` completa con `PuntoImagen`, NDArray, espacios de color, soporte para hilos |
-| `color.py` | Manejo de espacios de color |
+| Módulo | Descripción |
+|--------|-------------|
+| `funciones_PDI` | Procesamiento de imágenes con OpenCV: `input_validado`, `menu`, `es_gris`, `histograma`, `imprimir_matriz` |
+| `imagen` | Clase `Imagen` completa con `PuntoImagen`, NDArray, espacios de color, soporte para hilos |
+| `color` | Manejo de espacios de color |
 
 ### Algoritmos
 
-| Archivo | Descripción |
-|---------|-------------|
-| `algoritmo_cadena.py` | Algoritmo de la cadena |
-| `algoritmo_kmeans.py` | K-means optimizado |
-| `cluster.py` | Clustering con centroides de color, cálculo de distancias |
-| `matriz_distancia.py` | Cálculo de matrices de distancia |
+| Módulo | Descripción |
+|--------|-------------|
+| `algoritmo_cadena` | Algoritmo de la cadena |
+| `algoritmo_kmeans` | K-means optimizado |
+| `cluster` | Clustering con centroides de color, cálculo de distancias |
+| `matriz_distancia` | Cálculo de matrices de distancia |
 
 ### Geometría / Puntos
 
-| Archivo | Descripción |
-|---------|-------------|
-| `punto.py` | Clase `Punto` + `PuntoImagen` con numpy |
-| `plano.py` | Plano con `crear_cluster`, `clasificador`, `visualizador` |
-| `espacio_base.py` | Espacio con `Cluster` y `Clasificador` |
+| Módulo | Descripción |
+|--------|-------------|
+| `punto` | Clase `Punto` + `PuntoImagen` con numpy |
+| `plano` | Plano con `crear_cluster`, `clasificador`, `visualizador` |
+| `espacio_base` | Espacio con `Cluster` y `Clasificador` |
 
 ### Máquinas Turing
 
-| Archivo | Descripción |
-|---------|-------------|
-| `maquina_turing.py` | Máquina de Turing con `imprimir_movimientos` |
-| `cargador_maquinas.py` | Cargador de máquinas Turing |
+| Módulo | Descripción |
+|--------|-------------|
+| `maquina_turing` | Máquina de Turing con `imprimir_movimientos` |
+| `cargador_maquinas` | Cargador de máquinas Turing |
 
 ### NLP / Datos
 
-| Archivo | Descripción |
-|---------|-------------|
-| `stopwords.py` | Lista de stopwords en español (conjunto, O(1)) |
-| `preprocesamiento.py` | Preprocesamiento de texto con pandas |
-| `almacen_datos.py` | Almacenamiento y filtrado de datos |
+| Módulo | Descripción |
+|--------|-------------|
+| `stopwords` | Lista de stopwords en español (conjunto, O(1)) |
+| `preprocesamiento` | Preprocesamiento de texto con pandas |
+| `almacen_datos` | Almacenamiento y filtrado de datos |
 
 ### Perceptrón / Redes
 
-| Archivo | Descripción |
-|---------|-------------|
-| `perceptron.py` | Implementación de perceptrón |
-| `helper_RNAP.py` | Helper para redes neuronales |
+| Módulo | Descripción |
+|--------|-------------|
+| `perceptron` | Implementación de perceptrón |
+| `helper_RNAP` | Helper para redes neuronales |
 
 ### Visualización
 
-| Archivo | Descripción |
-|---------|-------------|
-| `visualizadores.py` | Visualizadores genéricos |
-| `visualizador_kmeans.py` | Visualizador específico para K-means |
+| Módulo | Descripción |
+|--------|-------------|
+| `visualizadores` | Visualizadores genéricos |
+| `visualizador_kmeans` | Visualizador específico para K-means |
 
 ## Historial de cambios de `funciones_estandar`
 
@@ -94,8 +133,13 @@ V1 → V2 → V2.1 → V2.2 → **V2.3 (definitiva)**
 
 ## Dependencias
 
-- Ningún módulo depende de otro externo (excepto stdlib)
-- `funciones_estandar.py` requiere `tkinter` (incluido en Python) y opcionalmente `pathvalidate`
-- `funciones_PDI.py` / `imagen.py` requieren `opencv-python`, `numpy`, `matplotlib`
-- `preprocesamiento.py` requiere `pandas`
-- Varios módulos requieren `numpy`
+- **Base**: Solo requiere Python 3.10+ y `tkinter` (incluido en Python estándar)
+- **Opcional**: `pathvalidate` (para `validar_ruta_sistema`)
+- **Imágenes**: `opencv-python`, `numpy`, `matplotlib`
+- **NLP**: `pandas`, `numpy`
+
+Ver [pyproject.toml](pyproject.toml) para la lista completa de dependencias opcionales.
+
+## Licencia
+
+MIT License - ver archivo [LICENSE](LICENSE) para detalles completos.

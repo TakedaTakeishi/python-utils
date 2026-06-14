@@ -7,10 +7,10 @@ on-the-fly solo cuando es necesario, permitiendo procesar imágenes completas.
 
 from typing import List, Dict, Tuple, Optional
 import numpy as np
-from modules.punto import PuntoImagen
-from modules.imagen import Imagen
-from modules.color import generar_color_para_scatter
-from utils.funciones_estandar_V2 import cronometro
+from .punto import PuntoImagen
+from .imagen import Imagen
+from .color import generar_color_para_scatter
+from .funciones_estandar import cronometro
 import random
 
 
